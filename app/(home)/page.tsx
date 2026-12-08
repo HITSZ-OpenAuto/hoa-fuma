@@ -135,6 +135,15 @@ export default function HomePage() {
             >
               隐私政策
             </Link>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en"
+              target="_blank"
+              rel="license noopener noreferrer"
+              className="hover:text-foreground transition-colors"
+            >
+              CC BY-NC-SA 4.0
+            </a>
           </p>
         </div>
       </footer>
