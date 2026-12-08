@@ -13,6 +13,7 @@ import { LatestCommit } from '@/components/latest-commit';
 import { GITHUB_ORG } from '@/lib/constants';
 import { PageActions } from '@/components/page-actions';
 import { getMDXComponents, NoPrefetchLink } from '@/components/mdx';
+import { CourseLicenseCallout } from '@/components/course-license-callout';
 import { getDocsCourse } from '@/lib/course-frontmatter';
 import { getDocsSeoPath } from '@/lib/docs-seo';
 
@@ -62,6 +63,7 @@ export default async function Page(props: {
             }
           )}
         />
+        {course ? <CourseLicenseCallout /> : null}
       </DocsBody>
     </DocsPage>
   );
