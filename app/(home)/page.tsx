@@ -125,7 +125,7 @@ export default function HomePage() {
           </span>
         </div>
 
-        <div className="mx-auto max-w-5xl px-6 text-center">
+        <div className="mx-auto max-w-5xl space-y-2 px-6 text-center">
           <p className="text-muted-foreground flex items-center justify-center gap-2 text-xs">
             <span>© 2026 HITSZ OpenAuto</span>
             <span aria-hidden="true">·</span>
@@ -135,6 +135,19 @@ export default function HomePage() {
             >
               隐私政策
             </Link>
+          </p>
+          <p className="text-muted-foreground text-xs">
+            <strong>版权声明：</strong>本站采用{' '}
+            <a
+              href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
+              target="_blank"
+              rel="license noopener noreferrer"
+              className="hover:text-foreground underline transition-colors"
+            >
+              知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议 (CC
+              BY-NC-SA 4.0)
+            </a>{' '}
+            进行许可。
           </p>
         </div>
       </footer>
