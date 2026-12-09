@@ -137,7 +137,16 @@ export default function HomePage() {
             </Link>
           </p>
           <p className="text-muted-foreground text-xs">
-            <strong>版权声明：</strong>本站采用{' '}
+            <strong>
+              <Link
+                href="/copyright"
+                className="hover:text-foreground underline transition-colors"
+              >
+                版权声明
+              </Link>
+              ：
+            </strong>
+            本站采用{' '}
             <a
               href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
               target="_blank"

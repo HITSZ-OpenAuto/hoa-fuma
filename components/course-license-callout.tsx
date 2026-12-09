@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 const LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
-const LICENSE_LABEL = '知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议';
+const linkClassName =
+  'text-blue-600 underline underline-offset-2 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300';
 
 type CourseLicenseCalloutProps = {
   className?: string;
@@ -16,15 +18,20 @@ export function CourseLicenseCallout({ className }: CourseLicenseCalloutProps) {
       )}
     >
       <div className="min-w-0 flex-1 pl-3">
-        © 版权声明：{' '}
+        ©{' '}
+        <Link href="/copyright" className={linkClassName}>
+          版权声明
+        </Link>
+        ：课程资料受{' '}
         <a
           href={LICENSE_URL}
           target="_blank"
           rel="license noopener noreferrer"
-          className="text-blue-600 underline underline-offset-2 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+          className={linkClassName}
         >
-          {LICENSE_LABEL}
-        </a>
+          CC BY-NC-SA 4.0
+        </a>{' '}
+        保护。
       </div>
     </div>
   );
