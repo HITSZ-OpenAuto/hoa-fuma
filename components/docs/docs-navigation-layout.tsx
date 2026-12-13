@@ -49,7 +49,6 @@ export async function DocsNavigationLayout({
             key="sidebar-banner"
             yearMajorMap={yearMajorMap}
             currentYear={currentYear}
-            tree={tree}
           />
         ),
       }}
