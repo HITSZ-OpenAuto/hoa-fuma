@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/sonner';
 import Script from 'next/script';
 import type { Metadata } from 'next';
 import { SearchDialog } from '@/components/search-dialog';
+import { YearInReviewBanner } from '@/components/year-in-review-banner';
 
 export const metadata: Metadata = {
   title: 'HITSZ 课程攻略共享计划',
@@ -52,6 +53,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
+        <YearInReviewBanner />
         <RootProvider search={{ SearchDialog }}>
           {children}
           <Toaster />
