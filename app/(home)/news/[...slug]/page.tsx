@@ -12,6 +12,8 @@ import {
   getPostSummaries,
   getSeriesPosts,
 } from '@/lib/posts-summary';
+import { GiscusComments } from '@/components/giscus-comments';
+import { getNewsGiscus } from '@/lib/giscus';
 
 export default async function Page(props: {
   params: Promise<{ slug: string[] }>;
@@ -23,6 +25,8 @@ export default async function Page(props: {
   const seriesPosts = getSeriesPosts('news', page.slugs);
   const navigationPosts = getPostNavigationPosts('news');
   const Mdx = page.data.body;
+  const giscus =
+    seriesPosts.length === 0 ? getNewsGiscus(page.slugs) : undefined;
 
   if (seriesPosts.length > 0) {
     return (
@@ -122,6 +126,7 @@ export default async function Page(props: {
       <div className="prose min-w-0 flex-1 break-words">
         <Mdx components={getMDXComponents()} />
       </div>
+      {giscus ? <GiscusComments {...giscus} /> : null}
       <PostNavigation posts={navigationPosts} url={page.url} />
     </article>
   );

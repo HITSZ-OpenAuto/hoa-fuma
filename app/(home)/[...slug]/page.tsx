@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation';
 import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
 import { getMDXComponents } from '@/components/mdx';
 import { pages } from '@/lib/source/pages';
+import { GiscusComments } from '@/components/giscus-comments';
+import { getSponsorGiscus } from '@/lib/giscus';
 
 export default async function Page(props: {
   params: Promise<{ slug: string[] }>;
@@ -12,6 +14,7 @@ export default async function Page(props: {
   if (!page) notFound();
 
   const Mdx = page.data.body;
+  const giscus = slug.join('/') === 'sponsor' ? getSponsorGiscus() : undefined;
 
   return (
     <article className="mx-auto flex w-full max-w-200 flex-col px-4 py-8">
@@ -24,6 +27,7 @@ export default async function Page(props: {
         )}
         <Mdx components={getMDXComponents()} />
       </div>
+      {giscus ? <GiscusComments {...giscus} /> : null}
     </article>
   );
 }

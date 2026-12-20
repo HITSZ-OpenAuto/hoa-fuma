@@ -57,7 +57,8 @@ ENV NEXT_PUBLIC_UMAMI_WEBSITE_ID=$NEXT_PUBLIC_UMAMI_WEBSITE_ID
 # This caches the .next/cache directory across builds, but it also prevents
 # .next/cache/fetch-cache from being included in the final image, meaning
 # cached fetch responses from the build won't be available at runtime.
-RUN pnpm build
+ARG GITHUB_TOKEN
+RUN GITHUB_TOKEN="$GITHUB_TOKEN" pnpm build
 
 # ============================================
 # Stage 3: Run Next.js application
