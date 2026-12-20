@@ -13,14 +13,12 @@ export function YearInReviewBanner() {
       className="min-h-12 py-2 pr-10 leading-relaxed"
     >
       <span className="inline-flex flex-wrap items-center justify-center gap-x-1 gap-y-0.5 break-keep">
-        <span className="whitespace-nowrap">
-          🎉 HOA 2026 年度回顾新鲜出炉！🎉
-        </span>
+        <span className="whitespace-nowrap">HOA 2026 年度回顾已发布！🎉</span>
         <Link
           href={YEAR_IN_REVIEW_NEWS_HREF}
           className="whitespace-nowrap underline underline-offset-2"
         >
-          阅读新闻
+          查看报告
         </Link>
       </span>
     </Banner>
