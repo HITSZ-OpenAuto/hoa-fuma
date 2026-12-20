@@ -48,10 +48,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 ARG NEXT_PUBLIC_UMAMI_SRC
 ARG NEXT_PUBLIC_UMAMI_WEBSITE_ID
-ARG GITHUB_TOKEN
 ENV NEXT_PUBLIC_UMAMI_SRC=$NEXT_PUBLIC_UMAMI_SRC
 ENV NEXT_PUBLIC_UMAMI_WEBSITE_ID=$NEXT_PUBLIC_UMAMI_WEBSITE_ID
-ENV GITHUB_TOKEN=$GITHUB_TOKEN
 
 # Build Next.js application
 # If you want to speed up Docker rebuilds, you can cache the build artifacts
@@ -59,7 +57,8 @@ ENV GITHUB_TOKEN=$GITHUB_TOKEN
 # This caches the .next/cache directory across builds, but it also prevents
 # .next/cache/fetch-cache from being included in the final image, meaning
 # cached fetch responses from the build won't be available at runtime.
-RUN pnpm build
+ARG GITHUB_TOKEN
+RUN GITHUB_TOKEN="$GITHUB_TOKEN" pnpm build
 
 # ============================================
 # Stage 3: Run Next.js application

@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { COURSE_CODE_RE } from '@/lib/constants';
 import { getDocsSeoPath } from '@/lib/docs-seo';
 
 type GiscusRepoConfig = {
@@ -40,7 +39,7 @@ export function getCourseGiscus(
   segments: string[],
   repoName: string | null
 ): GiscusCommentsProps | undefined {
-  if (!repoName || !COURSE_CODE_RE.test(repoName)) return undefined;
+  if (!repoName) return undefined;
   if (!getDocsSeoPath(segments).indexable) return undefined;
 
   const config = getGiscusRepoConfig(repoName);
