@@ -13,3 +13,5 @@ curl -fsSL \
 curl -fsSL \
   -o lib/data/repos_list.txt \
   https://raw.githubusercontent.com/HITSZ-OpenAuto/repos-management/refs/heads/main/repos_list.txt
+
+node scripts/fetch-giscus-config.mjs

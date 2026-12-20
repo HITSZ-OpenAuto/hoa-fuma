@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/fetch-giscus-config.mjs",
     "build": "next build",
     "start": "next start",
     "types:check": "next typegen && fumadocs-mdx && tsc --noEmit",

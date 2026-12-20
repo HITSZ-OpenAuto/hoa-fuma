@@ -16,6 +16,8 @@ import { getMDXComponents, NoPrefetchLink } from '@/components/mdx';
 import { CourseLicenseCallout } from '@/components/course-license-callout';
 import { getDocsCourse } from '@/lib/course-frontmatter';
 import { getDocsSeoPath } from '@/lib/docs-seo';
+import { GiscusComments } from '@/components/giscus-comments';
+import { getCourseGiscus } from '@/lib/giscus';
 
 export default async function Page(props: {
   params: Promise<{ year: string; slug?: string[] }>;
@@ -36,6 +38,8 @@ export default async function Page(props: {
   const githubUrl = repoName
     ? `https://github.com/${GITHUB_ORG}/${repoName}`
     : null;
+  const giscus =
+    course && repoName ? getCourseGiscus(segments, repoName) : undefined;
 
   return (
     <DocsPage toc={pageBody.toc} full={page.data.full}>
@@ -64,6 +68,7 @@ export default async function Page(props: {
           )}
         />
         {course ? <CourseLicenseCallout /> : null}
+        {giscus ? <GiscusComments {...giscus} /> : null}
       </DocsBody>
     </DocsPage>
   );
