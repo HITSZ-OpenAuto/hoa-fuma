@@ -4,7 +4,7 @@ import Link from 'fumadocs-core/link';
 import { Banner } from 'fumadocs-ui/components/banner';
 
 const BANNER_ID = 'hoa-2026-year-in-review';
-const YEAR_IN_REVIEW_REPORT_HREF = '/reports/HOA-2026-Year-in-Review.pdf';
+const YEAR_IN_REVIEW_NEWS_HREF = '/news/year-in-review-2026';
 
 export function YearInReviewBanner() {
   return (
@@ -17,10 +17,10 @@ export function YearInReviewBanner() {
         </span>
         <span className="text-fd-muted-foreground sm:hidden"> 已发布，</span>
         <Link
-          href={YEAR_IN_REVIEW_REPORT_HREF}
+          href={YEAR_IN_REVIEW_NEWS_HREF}
           className="text-fd-primary font-medium underline underline-offset-2"
         >
-          点击查看 PDF
+          阅读新闻
         </Link>
       </p>
     </Banner>
