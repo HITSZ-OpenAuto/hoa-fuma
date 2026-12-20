@@ -38,8 +38,9 @@ export function GiscusComments({
     script.setAttribute('data-repo-id', repoId);
     script.setAttribute('data-category', categoryName);
     script.setAttribute('data-category-id', categoryId);
+    // Migrated v2 threads keep the old pathname SHA1 in the body; match by title instead.
     script.setAttribute('data-mapping', 'specific');
-    script.setAttribute('data-strict', '1');
+    script.setAttribute('data-strict', '0');
     script.setAttribute('data-term', term);
     script.setAttribute('data-reactions-enabled', '1');
     script.setAttribute('data-emit-metadata', '0');
